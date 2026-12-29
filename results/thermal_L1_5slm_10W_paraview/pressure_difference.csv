@@ -1,0 +1,4 @@
+quantity,value,unit
+inlet_area_weighted_static_pressure,7048.796493118248,Pa
+outlet_area_weighted_static_pressure,5999.999999999999,Pa
+static_pressure_difference,1048.7964931182487,Pa

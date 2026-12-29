@@ -1,0 +1,65 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+FoamFile
+{
+    version         2;
+    format          ascii;
+    class           dictionary;
+    object          controlDict;
+}
+
+application     rhoPimpleFoam;
+
+startFrom       latestTime;
+
+startTime       23400;
+
+stopAt          endTime;
+
+endTime         30800;
+
+deltaT          1;
+
+writeControl    timeStep;
+
+writeInterval   200;
+
+functions
+{
+    outletTemperature
+    {
+        type            surfaceFieldValue;
+        libs            ( "libfieldFunctionObjects.so" );
+        regionType      patch;
+        name            outlet;
+        operation       weightedAverage;
+        weightField     phi;
+        fields          ( T );
+        writeFields     false;
+        log             true;
+        writeControl    timeStep;
+        writeInterval   200;
+    }
+    outletMassFlow
+    {
+        type            surfaceFieldValue;
+        libs            ( "libfieldFunctionObjects.so" );
+        regionType      patch;
+        name            outlet;
+        operation       sum;
+        fields          ( phi );
+        writeFields     false;
+        log             true;
+        writeControl    timeStep;
+        writeInterval   200;
+    }
+}
+
+
+// ************************************************************************* //

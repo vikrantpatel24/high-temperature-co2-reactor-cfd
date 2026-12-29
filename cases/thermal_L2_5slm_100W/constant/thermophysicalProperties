@@ -1,0 +1,61 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      thermophysicalProperties;
+}
+
+thermoType
+{
+    type            hePsiThermo;
+    mixture         pureMixture;
+    transport       sutherland;
+    thermo          janaf;
+    equationOfState perfectGas;
+    specie          specie;
+    energy          sensibleEnthalpy;
+}
+
+mixture
+{
+    specie
+    {
+        molWeight   44.01;
+    }
+
+    thermodynamics
+    {
+        Tlow        200;
+        Thigh       3500;
+        Tcommon     1000;
+
+        lowCpCoeffs
+        (
+            2.35677352
+            8.98459677e-3
+           -7.12356269e-6
+            2.45919022e-9
+           -1.43699548e-13
+           -4.83719697e4
+            9.90105222
+        );
+
+        highCpCoeffs
+        (
+            3.85746029
+            4.41437026e-3
+           -2.21481404e-6
+            5.23490188e-10
+           -4.72084164e-14
+           -4.87591660e4
+            2.27163806
+        );
+    }
+
+    transport
+    {
+        As          1.503e-6;
+        Ts          222;
+    }
+}

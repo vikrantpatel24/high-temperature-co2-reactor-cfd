@@ -1,0 +1,31 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+FoamFile
+{
+    version         2;
+    format          ascii;
+    class           dictionary;
+    object          fvOptions;
+}
+
+plasmaHeating
+{
+    type            scalarSemiImplicitSource;
+    active          yes;
+    selectionMode   cellZone;
+    cellZone        plasmaZone;
+    volumeMode      absolute;
+    injectionRateSuSp
+    {
+        h               ( 100 0 );
+    }
+}
+
+
+// ************************************************************************* //

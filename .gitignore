@@ -1,0 +1,23 @@
+# Local visualization and plotting tools
+/scripts/
+/local-tools/
+
+# Reconstructed time directories, partitioned cases and solver logs
+/cases/*/[0-9]*/
+!/cases/cold_flow_L1/0/
+/cases/*/processor*/
+/cases/*/postProcessing/
+/cases/*/log.*
+/cases/*/constant/polyMesh/
+
+# Refined meshes and SALOME studies retained locally
+/mesh/*.unv
+!/mesh/reactor_L1.unv
+/geometry/reactor_L2.hdf
+/geometry/reactor_L3.hdf
+
+# Temporary and diagnostic outputs
+/results/*.vtp
+*.zip
+__pycache__/
+*.pyc

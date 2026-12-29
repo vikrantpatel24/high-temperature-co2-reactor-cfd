@@ -1,0 +1,23 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvOptions;
+}
+
+plasmaHeating
+{
+    type            scalarSemiImplicitSource;
+    active          yes;
+
+    selectionMode   cellZone;
+    cellZone        plasmaZone;
+
+    volumeMode      absolute;
+
+    injectionRateSuSp
+    {
+        h           (10 0);
+    }
+}
