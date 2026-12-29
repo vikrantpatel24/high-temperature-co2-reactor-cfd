@@ -62,7 +62,7 @@ The net advective energy flux was evaluated from the signed boundary mass fluxes
 | 100 W, L2 | 99.96981 | −0.03019 |
 | 100 W, L3 | 100.04098 | +0.04098 |
 
-The cold-flow outlet is warmer than the specified inlet temperature even with no applied heat. This is consistent with conversion of inlet kinetic energy into sensible enthalpy as the gas slows down. The L1 cold-flow advective balance gives about +1.483 W of sensible enthalpy and -1.487 W of kinetic energy relative to the inlet reference. Boundary conductive fluxes were not evaluated independently, so this is not a complete energy-budget verification.
+The cold-flow outlet is warmer than the specified inlet temperature even with no applied heat. This is consistent with conversion of inlet kinetic energy into sensible enthalpy as the gas slows down. The L1 cold-flow advective balance gives about +1.483 W of sensible enthalpy and -1.487 W of kinetic energy relative to the inlet reference.
 
 ### Temperature uniformity
 
@@ -82,18 +82,14 @@ At 300 K, the nominal tube Reynolds number is about 515 and the inlet-jet Reynol
 | Volume-mean speed [m/s] | 12.8838 | 12.8843 |
 | Mass imbalance [%] | <0.001 | 0.0100 |
 
-The outlet temperature, peak cell temperature and static pressure difference differ by less than 0.2% on L1. The cross-sectional mean temperature differs by up to 16.6 K near z = 8 mm. This comparison does not establish that the local flow is accurately resolved, or that SST is necessary. A refined-mesh model comparison would be needed before drawing that conclusion.
+The outlet temperature, peak cell temperature and static pressure difference differ by less than 0.2% on L1. The cross-sectional mean temperature differs by up to 16.6 K near z = 8 mm.
 
-### Mesh sensitivity and limitations
+### Mesh sensitivity
 
-L2 to L3 changes are approximately 0.07% for the outlet temperature, 0.13% for the volume-mean speed, 6.10% for peak cell temperature and 5.28% for the static pressure difference. Adiabatic walls and fixed heating power constrain the outlet enthalpy, so the small outlet-temperature change is not a local accuracy check. The local peak rises with refinement, and the axial temperature profiles indicate that the heating region is not yet resolved to a mesh-independent result.
-
-Because the refinement ratios are unequal, the meshes are unstructured and the selection of heating cells is discrete, no formal grid-convergence index is claimed. First-order convection introduces numerical diffusion. A finer or locally adapted mesh and higher-order schemes would be needed to assess the near-source temperature and static pressure difference more reliably.
-
-This is a non-reacting, adiabatic thermal-flow calculation with a prescribed source. Plasma electromagnetic fields, finite-rate chemistry, radiative losses, CO₂ dissociation and heat transfer through the solid walls are not represented. In particular, the high predicted local temperatures should not be interpreted as measured plasma temperatures. Experimental validation has not been performed.
+L2 to L3 changes are approximately 0.07% for the outlet temperature, 0.13% for the volume-mean speed, 6.10% for peak cell temperature and 5.28% for the static pressure difference. The meshes have unequal refinement ratios and the cell-centre selection of heating cells is discrete. See the [project limitations](../README.md#limitations) for interpretation and future refinement needs.
 
 ## Data
 
 The files results/comparison/case_summary.csv and results/comparison/mesh_quality.csv contain the scalar results. Axial profiles are stored in results/axial_profiles/axial_profiles.csv as area-weighted quantities on 135 internal cross-sections per case. Temperature, velocity magnitude and signed axial velocity are kept separate. The laminar and SST L1 profiles are also available in results/axial_profiles/laminar_comparison.csv. Wall yPlus was not exported for the new 0 and 10 W cases; those entries in the case summary are blank. The shaded region in the profile plots indicates the axial extent of the heat source.
 
-Case settings and selected baseline input files are retained for inspection. The full local restart data and refined meshes are not included; reproducing the run requires those files or regeneration of the meshes and initial fields.
+Case settings and selected baseline input files are retained for inspection; see the repository README for reproduction scope.
