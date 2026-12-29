@@ -18,7 +18,7 @@ For L2, NETGEN used a maximum size of 1.6 mm, minimum size of 0.12 mm, and 0.25 
 
 ## Numerical setup
 
-A cold flow was first computed with rhoSimpleFoam. The 5 slm cold-flow and subsequent heating calculations used rhoPimpleFoam, localEuler, a cell-limited linear gradient and first-order upwind convection. The turbulence model is RAS kOmegaSST. The thermophysical model uses hePsiThermo, pureMixture, perfectGas, sensibleEnthalpy and Sutherland transport. Constant Cp = 846 J/(kg K) was used at 0 and 10 W; JANAF coefficients were used at 25–100 W.
+A cold flow was first computed with rhoSimpleFoam. The 5 slm cold-flow and subsequent heating calculations used rhoPimpleFoam, localEuler, a cell-limited linear gradient and first-order upwind convection. The turbulence model is RAS kOmegaSST. The thermophysical model uses hePsiThermo, pureMixture, perfectGas, sensibleEnthalpy and Sutherland transport. The final 0, 10, 25, 50 and 100 W cases use JANAF coefficients. The original constant-Cp 0 and 10 W runs were replaced in the comparison.
 
 Boundary conditions in the final 100 W L3 case:
 
@@ -40,13 +40,13 @@ The same heating-zone definition and operating point were used for the 100 W L1 
 
 ## Results and checks
 
-The comparison uses reconstructed iterations 14000, 23400, 30800, 38400 and 42000 for the L1 power sweep, 45800 for L2 100 W and 48800 for L3 100 W. Because local time stepping is enabled, these labels are iteration indices and do not represent physical residence times.
+The comparison uses reconstructed iterations 17000, 28000, 30800, 38400 and 42000 for the L1 power sweep, 45800 for L2 100 W and 48800 for L3 100 W. Because local time stepping is enabled, these labels are iteration indices and do not represent physical residence times.
 
 ### Mass balance
 
 The outlet mass flow is the sum of the boundary face mass flux phi. Inlet fluxes are negative under the outward-positive sign convention. The relative imbalance is 100 × |net outward mass flux| / total inlet mass flow.
 
-The L1 cold-flow case has a residual mass imbalance of 0.1136%, slightly above the project criterion of 0.1%. The thermal cases have imbalances below 0.1%; L2 and L3 at 100 W are about 0.0335% and 0.0439%.
+At 0 and 10 W on L1, the mass imbalances are 0.0084% and 0.0516%. All five JANAF cases meet the 0.1% project criterion; L2 and L3 at 100 W have imbalances of about 0.0335% and 0.0439%.
 
 ### Advective energy balance
 
@@ -54,15 +54,15 @@ The net advective energy flux was evaluated from the signed boundary mass fluxes
 
 | Power / mesh | Net advective flux [W] | Flux minus input [W] |
 |---|---:|---:|
-| 0 W, L1 | −0.04795 | −0.04795 |
-| 10 W, L1 | 9.95999 | −0.04001 |
+| 0 W, L1 | -0.00403 | -0.00403 |
+| 10 W, L1 | 10.02388 | +0.02388 |
 | 25 W, L1 | 24.97694 | −0.02306 |
 | 50 W, L1 | 49.99432 | −0.00568 |
 | 100 W, L1 | 99.99113 | −0.00887 |
 | 100 W, L2 | 99.96981 | −0.03019 |
 | 100 W, L3 | 100.04098 | +0.04098 |
 
-The cold-flow outlet is warmer than the specified inlet temperature even with no applied heat. This is consistent with conversion of inlet kinetic energy into sensible enthalpy as the gas slows down. The L1 cold-flow advective balance gives about +1.445 W of sensible enthalpy and −1.493 W of kinetic energy relative to the inlet reference. Boundary conductive fluxes were not evaluated independently, so this is not a complete energy-budget verification.
+The cold-flow outlet is warmer than the specified inlet temperature even with no applied heat. This is consistent with conversion of inlet kinetic energy into sensible enthalpy as the gas slows down. The L1 cold-flow advective balance gives about +1.483 W of sensible enthalpy and -1.487 W of kinetic energy relative to the inlet reference. Boundary conductive fluxes were not evaluated independently, so this is not a complete energy-budget verification.
 
 ### Temperature uniformity
 
@@ -70,9 +70,23 @@ At 100 W, L3 gives a peak local temperature of about 2407 K and a mass-flux-weig
 
 The maximum cross-sectional mean temperatures at 100 W are 1024 K for L1, 1070 K for L2 and 1110 K for L3. Their positions are z = 52, 20 and 20 mm. Differences persist within and near the heat source while the downstream bulk temperatures nearly overlap. Those maxima are cross-sectional averages, not local cell maxima.
 
+### Laminar comparison
+
+At 300 K, the nominal tube Reynolds number is about 515 and the inlet-jet Reynolds number is about 2,783, calculated using the inlet mass flow, diameters and Sutherland viscosity. The jets therefore motivate testing a turbulence model, but the bulk flow is at a much lower Reynolds number. A laminar calculation was started from the 100 W L1 SST solution and continued to iteration 45000. The mesh, heating source, thermophysical properties and discretization schemes were unchanged.
+
+| Quantity | k-omega SST | Laminar |
+|---|---:|---:|
+| Mass-weighted outlet T [K] | 887.69 | 887.62 |
+| Peak cell T [K] | 2069.96 | 2073.24 |
+| Static pressure difference [Pa] | 1063.90 | 1062.08 |
+| Volume-mean speed [m/s] | 12.8838 | 12.8843 |
+| Mass imbalance [%] | <0.001 | 0.0100 |
+
+The outlet temperature, peak cell temperature and static pressure difference differ by less than 0.2% on L1. The cross-sectional mean temperature differs by up to 16.6 K near z = 8 mm. This comparison does not establish that the local flow is accurately resolved, or that SST is necessary. A refined-mesh model comparison would be needed before drawing that conclusion.
+
 ### Mesh sensitivity and limitations
 
-L2 to L3 changes are approximately 0.07% for the outlet temperature, 0.13% for the volume-mean speed, 6.10% for peak cell temperature and 5.28% for the static pressure difference. The local peak rises with refinement, and the axial temperature profiles indicate that the heating region is not yet resolved to a mesh-independent result.
+L2 to L3 changes are approximately 0.07% for the outlet temperature, 0.13% for the volume-mean speed, 6.10% for peak cell temperature and 5.28% for the static pressure difference. Adiabatic walls and fixed heating power constrain the outlet enthalpy, so the small outlet-temperature change is not a local accuracy check. The local peak rises with refinement, and the axial temperature profiles indicate that the heating region is not yet resolved to a mesh-independent result.
 
 Because the refinement ratios are unequal, the meshes are unstructured and the selection of heating cells is discrete, no formal grid-convergence index is claimed. First-order convection introduces numerical diffusion. A finer or locally adapted mesh and higher-order schemes would be needed to assess the near-source temperature and static pressure difference more reliably.
 
@@ -80,6 +94,6 @@ This is a non-reacting, adiabatic thermal-flow calculation with a prescribed sou
 
 ## Data
 
-The files results/comparison/case_summary.csv and results/comparison/mesh_quality.csv contain the scalar results. Axial profiles are stored in results/axial_profiles/axial_profiles.csv as area-weighted quantities on 135 internal cross-sections per case. Temperature, velocity magnitude and signed axial velocity are kept separate. The shaded region in the profile plots indicates the axial extent of the heat source.
+The files results/comparison/case_summary.csv and results/comparison/mesh_quality.csv contain the scalar results. Axial profiles are stored in results/axial_profiles/axial_profiles.csv as area-weighted quantities on 135 internal cross-sections per case. Temperature, velocity magnitude and signed axial velocity are kept separate. The laminar and SST L1 profiles are also available in results/axial_profiles/laminar_comparison.csv. Wall yPlus was not exported for the new 0 and 10 W cases; those entries in the case summary are blank. The shaded region in the profile plots indicates the axial extent of the heat source.
 
 Case settings and selected baseline input files are retained for inspection. The full local restart data and refined meshes are not included; reproducing the run requires those files or regeneration of the meshes and initial fields.

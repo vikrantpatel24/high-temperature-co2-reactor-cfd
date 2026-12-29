@@ -1,0 +1,8 @@
+quantity,value,unit
+inlet1,-8.175e-05,kg/s (outward positive)
+inlet2,-8.1749999e-05,kg/s (outward positive)
+outlet,0.000163415591,kg/s (outward positive)
+walls,0.0,kg/s (outward positive)
+total_inlet,0.000163499999,kg/s
+net_outward,-8.440799999999047e-08,kg/s
+absolute_imbalance,0.05162568838914211,% of inlet mass flow
